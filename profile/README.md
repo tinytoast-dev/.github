@@ -7,9 +7,9 @@ AI coding agents have write access to your tests and CI workflows, so green unit
 ## 3-Command CLI Quickstart
 
 ```sh
-npx tinytoast init --lang ts
-npx tinytoast verify specs/
-npx tinytoast check --diff origin/main...HEAD --specs specs
+npx @tinytoast/cli init --lang ts
+npx @tinytoast/cli verify specs/
+npx @tinytoast/cli check --diff origin/main...HEAD --specs specs
 ```
 
 ## Why Out-of-Band Verification Matters
