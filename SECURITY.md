@@ -1,18 +1,13 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+Report vulnerabilities privately to **security@tinytoast.dev**. Please keep details out of public issues and pull requests while we investigate.
 
-Please report security vulnerabilities privately to **security@tinytoast.dev**. Do not open public GitHub issues for undisclosed vulnerabilities. We acknowledge reports within 24 hours and coordinate remediation and disclosure.
+Include the affected component, version or commit, steps to reproduce with synthetic data, and the impact you observed. Remove credentials, customer records, private source code and repository identifiers. Please don’t attach raw replay bundles.
 
-## Two-Plane Zero-Trust Security Architecture
+## Handling code and results
 
-The `tinytoast-dev` GitHub App separates untrusted PR code execution from trusted contract verification:
+- Local comparisons execute both revisions with your machine’s permissions. Review the code before running it. Keep sensitive data and credentials out of the execution environment.
+- Fixtures, replay bundles and saved expectations can contain private inputs and outputs. A redacted receipt can still identify repositories, paths, functions and commits.
+- The GitHub App reads repository content and posts checks and PR comments. Reports can include failing inputs and code excerpts. Public PRs can expose those details to anyone.
 
-1. **Minimal GitHub App Permissions:**
-   - `Contents: Read-only` — reads `main` locked contracts and PR diffs; never pushes commits to your repository.
-   - `Checks: Read & write` — publishes deterministic behavioral verification check runs.
-   - `Pull requests: Read & write` — upserts the sticky `<!-- tinytoast-receipt -->` comment with a deterministic `SHA-256` audit digest.
-2. **Out-of-Band Contract Vault:**
-   - Contracts are evaluated against the locked `main` baseline rather than trusting unreviewed branch edits to `specs/**` or `.github/workflows/**`.
-3. **Isolated Ephemeral Execution Sandboxes:**
-   - Untrusted PR code executes inside short-lived, network-restricted sandboxes with zero access to repository secrets or persistent cross-tenant storage.
+See the [privacy policy](https://tinytoast.dev/privacy) for storage and deletion information.
