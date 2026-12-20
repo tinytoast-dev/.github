@@ -2,7 +2,7 @@
 
 **Verify AI pull requests by behavior, not unit-test exit codes.**
 
-AI coding agents have write access to your tests and CI workflows, so green unit tests on a PR branch prove nothing about behavioral safety. **tinytoast** locks declarative `specs/` contracts out-of-band, replays 1,024–10,000 differential inputs against `main`, scans added diffs for new I/O or secret capabilities, and posts a signed `SHA-256` behavioral receipt on every pull request across **TypeScript, Python, Go, Kotlin, and Swift**.
+AI coding agents have write access to your tests and CI workflows, so green unit tests on a PR branch prove nothing about behavioral safety. **tinytoast** locks declarative `specs/` contracts out-of-band, replays 1,024–10,000 differential inputs against `main`, scans added diffs for new I/O or secret capabilities, and posts a signed `SHA-256` behavioral receipt on every pull request across **TypeScript, Python, Go, Rust, Java, Kotlin, Swift, C, and C++**.
 
 ## 3-Command CLI Quickstart
 
@@ -21,6 +21,6 @@ When an AI agent hits a failing test or edge case, weakening an in-branch assert
 - **[tinytoast.dev](https://tinytoast.dev)** — Interactive behavioral verification workbench & Live PR Audit
 - **[tinytoast.dev/docs](https://tinytoast.dev/docs)** — Drop-in integration guides, `CODEOWNERS`, and `tinytoast.json` reference
 - **[github.com/apps/tinytoast-dev](https://github.com/apps/tinytoast-dev)** — Hosted Out-of-Band Spec Vault & PR Receipt Bot
-- **[tinytoast-dev/sdk](https://github.com/tinytoast-dev/sdk)** — Pure MIT 5-language contract definition SDK (`TypeScript`, `Python`, `Go`, `Kotlin`, `Swift`)
+- **[tinytoast-dev/sdk](https://github.com/tinytoast-dev/sdk)** — Pure MIT 9-language contract definition SDK (`TypeScript`, `Python`, `Go`, `Rust`, `Java`, `Kotlin`, `Swift`, `C`, `C++`)
 - **[tinytoast-dev/action](https://github.com/tinytoast-dev/action)** — Official composite GitHub Action (`uses: tinytoast-dev/action@v1`)
-- **[tinytoast-dev/examples](https://github.com/tinytoast-dev/examples)** — Runnable 5-language reference repository with live showcase PR
+- **[tinytoast-dev/examples](https://github.com/tinytoast-dev/examples)** — Runnable 9-language reference repository with live showcase PR
